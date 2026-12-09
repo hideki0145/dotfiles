@@ -156,9 +156,9 @@ else
   fi
 fi
 
-if ! check_gh_auth_status; then
+if has "gh" && ! check_gh_auth_status; then
   summary_hint "You are not logged in to GitHub. Please run 'gh auth login'."
 fi
-if [ -z "$MISE_GITHUB_TOKEN" ]; then
-  summary_hint "The environment variable MISE_GITHUB_TOKEN is not set."
+if has "mise" && ! mise token github --raw >/dev/null 2>&1; then
+  summary_hint "mise cannot find a GitHub token. See https://mise.jdx.dev/dev-tools/github-tokens.html#gh-keyring"
 fi
