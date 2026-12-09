@@ -83,7 +83,7 @@ if [ ! -d "$DOT_DIR/.git" ]; then
   fi
 else
   download "Pull dotfiles repository ($DOTFILES_BRANCH)..."
-  git -C "$DOT_DIR" fetch origin "$DOTFILES_BRANCH:refs/remotes/origin/$DOTFILES_BRANCH" ||
+  git -C "$DOT_DIR" fetch origin "+$DOTFILES_BRANCH:refs/remotes/origin/$DOTFILES_BRANCH" ||
     error "Failed to fetch dotfiles repository branch: $DOTFILES_BRANCH"
   if git -C "$DOT_DIR" show-ref --verify --quiet "refs/heads/$DOTFILES_BRANCH"; then
     git -C "$DOT_DIR" switch "$DOTFILES_BRANCH" ||
@@ -93,7 +93,7 @@ else
       error "Failed to switch dotfiles repository branch: $DOTFILES_BRANCH"
   fi
   git -C "$DOT_DIR" merge --ff-only "origin/$DOTFILES_BRANCH" ||
-    error "Failed to merge dotfiles repository branch: $DOTFILES_BRANCH"
+    error "Failed to fast-forward dotfiles repository branch: $DOTFILES_BRANCH\nThe local branch has diverged from origin/$DOTFILES_BRANCH (local commits or a force-pushed remote), or uncommitted changes conflict with the update.\nPlease run 'git -C \"$DOT_DIR\" reset --hard origin/$DOTFILES_BRANCH' to discard local changes and match the remote."
 fi
 
 if [ ! -f "$INSTALL_SCRIPT" ]; then
