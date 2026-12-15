@@ -224,6 +224,10 @@ check_gh_auth_status() {
   fi
   return 0
 }
+# Display the installed GitHub CLI extension version.
+gh_extension_version() {
+  gh extension list | grep "[[:space:]]$1[[:space:]]"
+}
 # Get GitHub repository.
 get_github_repository() {
   if check_gh_auth_status; then
